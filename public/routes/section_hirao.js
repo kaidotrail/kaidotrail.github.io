@@ -58,7 +58,7 @@ const nihonbashiToHiraoSpots = [
     name: "赤門",
     kana: "あかもん",
     coordinate: [35.710621, 139.760301],
-    icon: "monument",
+    icon: "building",
     description:
       "国指定重要文化財。文政10年 (1827) に加賀藩前田家の姫専用門として建てられたもので、" +
       "その後東京大学の門になりました。" +
