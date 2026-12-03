@@ -126,6 +126,8 @@
       fuchuOldRouteOverlay.addTo(map);
       const manganjiRouteOverlay = L.layerGroup();
       manganjiRouteOverlay.addTo(map);
+      const notajiriOldRouteOverlay = L.layerGroup();
+      notajiriOldRouteOverlay.addTo(map);
       const nirasakiAltRouteOverlay = L.layerGroup();
       nirasakiAltRouteOverlay.addTo(map);
       const kamisuwaAltRouteOverlay = L.layerGroup();
@@ -144,6 +146,7 @@
         おすすめ歩行ルート: routeOverlay,
         府中ハケ下ルート: fuchuOldRouteOverlay,
         万願寺渡ルート: manganjiRouteOverlay,
+        野田尻古道ルート: notajiriOldRouteOverlay,
         穴山ルート: nirasakiAltRouteOverlay,
         上諏訪宿内別ルート: kamisuwaAltRouteOverlay,
         "江戸時代の推定ルート<div class='layer-detail'>江戸主要街道データセット<br/>(ROIS-DS人文学オープンデータ共同利用センター作成)<br/>doi:10.20676/00000452</div>":
@@ -176,7 +179,7 @@
         { name: "16. 関野宿", coordinate: [35.618449, 139.141534] },
         { name: "17. 上野原宿", coordinate: [35.6281051, 139.1129851] },
         { name: "18. 鶴川宿", coordinate: [35.6356612, 139.1022456] },
-        { name: "19. 野田尻宿", coordinate: [35.634439, 139.063061] },
+        { name: "19. 野田尻宿", coordinate: [35.634522, 139.063432] },
         { name: "20. 犬目宿", coordinate: [35.6264003, 139.0342838] },
         { name: "21. 下鳥沢宿", coordinate: [35.608696, 139.009436] },
         { name: "22. 上鳥沢宿", coordinate: [35.608824, 139.000971] },
@@ -3932,8 +3935,538 @@
             },
           ],
         },
+        {
+          name: "塚場遺跡出土石棒",
+          kana: "つかばいせきしゅつどせきぼう",
+          coordinate: [35.623951, 139.121462],
+          icon: "monument",
+          description:
+            "平成29年 (2017) に発掘された縄文時代中期から後期の大型石棒で、子孫の繁栄などを祈るために作ったと" +
+            "考えられているそうです。石棒の周囲は塚場碑林園として整備されており、近くにあった石碑も集められて" +
+            "います。説明板によると、文化11年 (1614) 建立の二十三夜塔、建立年不明の大六天、慶応3年 (1867) 建立" +
+            "の庚申塔と榛名山とのことです。",
+          url: "https://www.city.uenohara.yamanashi.jp/page/1143.html",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_063037.webp",
+              comment: "塚場遺跡出土石棒",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_063047.webp",
+              comment: "塚場の石棒 埋蔵跡",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_063047.webp",
+              comment: "塚場遺跡出土石棒 説明板",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_063057.webp",
+              comment: "榛名山・庚申塔",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_063104.webp",
+              comment: "大六天・廿弎夜塔",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_063110.webp",
+              comment: "塚場碑林園 説明板",
+            },
+          ],
+        },
+        {
+          name: "大正館",
+          kana: "たいしょうかん",
+          coordinate: [35.6267186, 139.1166222],
+          icon: "building",
+          description:
+            "国登録有形文化財。大正13年 (1924) 竣工の木造2階建の映画館で、モルタル塗りのファサードが特徴的です。" +
+            "昭和63年 (1988) に閉館後、倉庫として使われているそうですが、だいぶ傷んでいる様子です。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_064041.webp",
+              comment: "大正館",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_064140.webp",
+              comment: "大正館 側面",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_064057.webp",
+              comment: "登録有形文化財プレート",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_064113.webp",
+              comment: "張り紙",
+            },
+          ],
+        },
+        {
+          name: "牛倉神社",
+          kana: "うしくらじんじゃ",
+          coordinate: [35.6254584, 139.1156512],
+          icon: "shrine",
+          description:
+            "街道から 100m ほどの参道が伸びている神社で、保食神など農耕五神を祀っています。" +
+            "例大祭は山車の巡行や神輿の練り歩きなどで毎年大変盛り上がるそうです。" +
+            "境内には撫でると災いを祓い除き吉事を招くといわれる撫牛や、皇紀2600年 (1940) 記念で建てられた" +
+            "楠木正成の銅像などがあります。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_064701.webp",
+              comment: "牛倉神社",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_064425.webp",
+              comment: "街道沿いの鳥居",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_064526.webp",
+              comment: "境内入口の鳥居",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_064742.webp",
+              comment: "撫牛",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_064803.webp",
+              comment: "撫牛 説明板",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_064842.webp",
+              comment: "忠臣大楠公之銅像",
+            },
+          ],
+        },
+        {
+          name: "上野原宿本陣跡",
+          kana: "うえのはらしゅくほんじんあと",
+          coordinate: [35.628355, 139.113354],
+          icon: "honjin",
+          description:
+            "観光推進機構のウェブサイトによると、私有地内に本陣の門が現存しているとのことです。",
+          url: "https://rekishinomichi-yamanashi.jp/ja/spot/1-27.html",
+        },
+        {
+          name: "旧道分岐",
+          coordinate: [35.6289772, 139.1113007],
+          icon: "guide",
+          description:
+            "<span class='routing'>下諏訪方</span> 国道の左手に旧道が分岐しています。" +
+            "大きな道が二又に分かれていますが、<b>そのさらに左側の細い道</b>が旧道です。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_065729.webp",
+              comment: "<span class='routing'>下諏訪方</span> 歩道橋の左手の細い道へ進む",
+            },
+          ],
+        },
+        {
+          name: "馬頭観世音",
+          kana: "ばとうかんぜおん",
+          coordinate: [35.628634, 139.107237],
+          icon: "monument",
+          description: "文政5年 (1822) の銘がある馬頭観世音が鎮座しています。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_070203.webp",
+              comment: "馬頭観世音",
+            },
+          ],
+        },
+        {
+          name: "旧道分岐",
+          coordinate: [35.6286022, 139.1059953],
+          icon: "guide",
+          description:
+            "<span class='routing'>下諏訪方</span> 案内板に従って直進方向のやや細い道に進みます。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_070333.webp",
+              comment: "案内板",
+            },
+          ],
+        },
+        {
+          name: "旧道分岐",
+          coordinate: [35.629055, 139.104981],
+          icon: "guide",
+          description:
+            "<span class='routing'>下諏訪方</span> 案内板に従ってY字路を右方向に進みます。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_070534.webp",
+              comment: "案内板",
+            },
+          ],
+        },
+        {
+          name: "歩道橋",
+          coordinate: [35.6296225, 139.1048044],
+          icon: "guide",
+          description: "歩道橋を渡って R20 を跨ぎます。案内板が複数設置されています。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_070623.webp",
+              comment: "歩道橋",
+            },
+          ],
+        },
+        {
+          name: "鶴川宿俯瞰",
+          coordinate: [35.630279, 139.104815],
+          icon: "camera",
+          description:
+            "鶴川入口バス停のあたりに甲州街道史跡案内図があります。高低差があり、鶴川宿を一望できます。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_070809.webp",
+              comment: "鶴川宿方面の眺望",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_070820.webp",
+              comment: "甲州街道史跡案内図",
+            },
+          ],
+        },
+        {
+          name: "旧道分岐",
+          coordinate: [35.631597, 139.105568],
+          icon: "guide",
+          description: "<span class='routing'>下諏訪方</span> 案内板に従って細い道に入ります。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_071113.webp",
+              comment: "旧道入口",
+            },
+          ],
+        },
+        {
+          name: "旧道分岐",
+          coordinate: [35.632443, 139.105052],
+          icon: "guide",
+          description:
+            "<span class='routing'>下諏訪方</span> 車道に出たところで右折し坂を下ります。<br/>" +
+            "<span class='routing'>江戸方</span> 左手に伸びる細い歩道に入ります。",
+        },
         // 18.鶴川宿
+        {
+          name: "鶴川橋",
+          kana: "つるかわばし",
+          coordinate: [35.6331411, 139.1043913],
+          icon: "bridge",
+          description:
+            "小菅村の鶴峠付近が水源の鶴川に架かる橋で、江戸時代は通常橋梁、増水時徒渡し (かちわたし) だった" +
+            "そうです。" +
+            "橋の西詰に鶴川宿の案内板と石碑があり、案内板では鶴川の渡しにも言及しています。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_071400.webp",
+              comment: "鶴川橋",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_071429.webp",
+              comment: "鶴川橋から鶴川上流方面",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_071437.webp",
+              comment: "鶴川橋から鶴川下流方面",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_071546.webp",
+              comment: "鶴川宿案内板",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_071652.webp",
+              comment: "鶴川宿碑",
+            },
+          ],
+        },
+        {
+          name: "砂利道",
+          coordinate: [35.635703, 139.101911],
+          icon: "guide",
+          description:
+            "車道をショートカットするように砂利道があり、旧甲州街道を示す案内板もあります。" +
+            "鶴川橋西詰に設置されている案内板によると、鶴川宿の本陣はだいたいこのあたりにあったようですが、" +
+            "正確な位置は図示されていません。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_072111.webp",
+              comment: "東側入口",
+            },
+          ],
+        },
+        {
+          name: "馬頭観世音",
+          kana: "ばとうかんぜおん",
+          coordinate: [35.635025, 139.10114],
+          icon: "monument",
+          description: "納屋と駐車場の間に明治31年 (1898) の銘がある馬頭観世音が鎮座しています。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_072409.webp",
+              comment: "馬頭観世音",
+            },
+          ],
+        },
+        {
+          name: "旧道分岐",
+          coordinate: [35.632846, 139.095398],
+          icon: "guide",
+          description:
+            "<span class='routing'>下諏訪方</span> 右折し中央道沿いに進みます。<br/>" +
+            "<span class='routing'>江戸方</span> 左折します。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_073442.webp",
+              comment: "中央道・鳶ヶ崎橋",
+            },
+          ],
+        },
+        {
+          name: "鳶ヶ崎橋",
+          kana: "とびがさきばし",
+          coordinate: [35.633503, 139.092942],
+          icon: "guide",
+          description:
+            "<span class='routing'>下諏訪方</span> 左折して鳶ヶ崎橋を渡ります。<br/>" +
+            "<span class='routing'>江戸方</span> 鳶ヶ崎橋を渡ったら右折します。",
+        },
+        {
+          name: "大椚一里塚跡",
+          kana: "おおくぬぎいちりづかあと",
+          coordinate: [35.632263, 139.091101],
+          icon: "ichirizuka",
+          description:
+            "日本橋から19里 (約74.6km) の一里塚跡で、石碑と説明板があります。" +
+            "説明板の記述によると、実際に一里塚があったと推定される地はここより 100m ほど東方のようです。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_074048.webp",
+              comment: "大椚一里塚跡 石碑",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_074056.webp",
+              comment: "大椚一里塚跡 説明板",
+            },
+          ],
+        },
+        {
+          name: "大椚宿発祥の地",
+          kana: "おおくぬぎしゅくはっしょうのち",
+          coordinate: [35.630966, 139.085588],
+          icon: "monument",
+          description:
+            "石祠が納まった小さなお社と秋葉常夜燈があり、その手前には「大椚宿発祥の地」と書かれた案内板が" +
+            "立っています。" +
+            "甲州街道の間の宿 (あいのしゅく) である大椚宿があったとされる場所のようです。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_074910.webp",
+              comment: "大椚宿発祥の地",
+            },
+          ],
+        },
+        {
+          name: "吾妻神社・大椚観音堂",
+          kana: "あずまじんじゃ・おおくぬぎかんのんどう",
+          coordinate: [35.630464, 139.083497],
+          icon: "shrine",
+          description:
+            "街道沿いの大きな杉がそびえ立ち、その奥の少し高台になっているところに吾妻神社の社殿があり、" +
+            "さらにその右手に大椚観音堂があります。大椚観音堂の前には説明板があり、不動院行満寺の廃跡に建つ" +
+            "とあります。" +
+            "大日如来坐像と千手観音菩薩坐像が安置されており、どちらも寄木造りで漆や箔で装飾されているとのことです。",
+          url: "https://www.city.uenohara.yamanashi.jp/site/kyoiku/1566.html",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_075414.webp",
+              comment: "吾妻神社",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_075142.webp",
+              comment: "吾妻神社の大杉",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_075242.webp",
+              comment: "吾妻神社 鳥居",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_075242.webp",
+              comment: "大椚観音堂",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_075242.webp",
+              comment: "大椚観音堂 説明板",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_075648.webp",
+              comment: "石塔群",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_075715.webp",
+              comment: "善光寺常念佛供養塔",
+            },
+          ],
+        },
+        {
+          name: "長峰砦跡",
+          kana: "ながみねとりであと",
+          coordinate: [35.632439, 139.076243],
+          icon: "monument",
+          description:
+            "武田信玄の時代に上野原を治めた加藤丹後守景忠が築いた山城の跡とされ、平成7年から10年 (1995-98) の" +
+            "発掘調査で郭 (くるわ) の跡や堀の跡などが見つかったほか、堀から青銅製の鉄砲玉も出土したそうです。" +
+            "説明板ではかつての甲州街道の道筋も図示されています。芭蕉と連二房の句碑もあり、" +
+            "「古池や 蛙飛び込む 水の音」「あがりては さがり明けては 夕雲雀」が彫られています。",
+          url: "https://www.city.uenohara.yamanashi.jp/site/kyoiku/1557.html",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_080725.webp",
+              comment: "長峰砦跡 石碑",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_080710.webp",
+              comment: "発掘調査された長峰砦跡 説明板",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_080639.webp",
+              comment: "長峰の史跡 説明板",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_080647.webp",
+              comment: "芭蕉・連二房句碑",
+            },
+          ],
+        },
+        {
+          name: "栗原橋・新栗原橋",
+          coordinate: [35.6323432, 139.072457],
+          icon: "guide",
+          description:
+            "中央道の車線増強前後の旧道・新道を栗原橋と新栗原橋の2つの跨道橋が跨いでいます。" +
+            "また古道跡とされる道筋の案内板もあり、ここから約 850m ほど先の野田尻宿内で合流します。<br/>" +
+            "<span class='routing'>下諏訪方</span> 右折して新栗原橋を渡ります。<br/>" +
+            "<span class='routing'>江戸方</span> 新栗原橋を渡ったら左折します。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_081202.webp",
+              comment: "案内板",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_081324.webp",
+              comment: "中央道旧道跡",
+            },
+          ],
+        },
         // 19.野田尻宿
+        {
+          name: "旧道分岐",
+          coordinate: [35.6331585, 139.0713733],
+          icon: "guide",
+          description:
+            "<span class='routing'>下諏訪方</span> 右折して野田尻宿内へと入ります。<br/>" +
+            "<span class='routing'>江戸方</span> 左折して栗原橋・新栗原橋を渡ります。",
+        },
+        {
+          name: "古道分岐",
+          coordinate: [35.6344011, 139.0656817],
+          icon: "guide",
+          description:
+            "<span class='routing'>江戸方</span> 古道を示す案内板があります。この道筋はここから約 850m ほど" +
+            "先の新栗原橋南詰で合流します。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_082257.webp",
+              comment: "古道方面",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_082254.webp",
+              comment: "案内板",
+            },
+          ],
+        },
+        {
+          name: "野田尻宿本陣跡",
+          kana: "のたじりじゅくほんじんあと",
+          coordinate: [35.634522, 139.063432],
+          icon: "honjin",
+          description:
+            "明治13年 (1880) の山梨巡幸の際にこの地にあった本陣にて小休されたそうで、明治天皇御小休所址の石碑が" +
+            "あります。道の反対側には野田尻宿の石碑や案内板があります。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_082558.webp",
+              comment: "明治天皇御小休所址",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_082624.webp",
+              comment: "野田尻宿看板",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_082638.webp",
+              comment: "野田尻宿碑",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_082644.webp",
+              comment: "野田尻宿案内板",
+            },
+          ],
+        },
+        {
+          name: "犬嶋神社",
+          coordinate: [35.635078, 139.062609],
+          icon: "shrine",
+          description: "野田尻宿の鎮守で、立派な社殿のほか舞台のような建物もあります。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_082957.webp",
+              comment: "犬嶋神社",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_082828.webp",
+              comment: "犬嶋神社 鳥居",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_083013.webp",
+              comment: "舞台",
+            },
+          ],
+        },
+        {
+          name: "お玉ヶ井碑",
+          kana: "おたまがいのひ",
+          coordinate: [35.633676, 139.06101],
+          icon: "monument",
+          description:
+            "道端にお玉ヶ井と彫られた大きな石碑があり、由来も彫られています。" +
+            "曰く、恵比寿屋の女中お玉さんという美女がいて、長峰の池の竜神にみそめられ恋仲となるも、主人に叱られ" +
+            "姿を消してしまったそうです。しかし最後に残した桶の下から泉がわくようになり、水がなく苦しんでいた集落" +
+            "の人々を救ったことで、お玉ヶ井と呼ばれるようになったとのことです。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_083341.webp",
+              comment: "お玉ヶ井碑",
+            },
+          ],
+        },
+        {
+          name: "西光寺",
+          kana: "さいこうじ",
+          coordinate: [35.633679, 139.060592],
+          icon: "temple",
+          description:
+            "天長元年 (824) 創建と伝わる臨済宗建長寺派のお寺で、甲斐八十八ヶ所霊場の七番札所となっています。" +
+            "元々は真言宗のお寺だったそうですが、鎌倉の建長寺を開いた蘭渓道隆が信州巡錫の際に当時の住職を弟子とし" +
+            "1309年に臨済宗となったとのことです。",
+          url: "https://saikoji.org",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2025/03-09/IMG_20250309_083407.webp",
+              comment: "西光寺",
+            },
+          ],
+        },
         // 20.犬目宿
         // 21.下鳥沢宿
         // 22.上鳥沢宿
@@ -3979,6 +4512,9 @@
       L.polyline(aoyagiManganjiRoute, { color: "lightcoral", weight: 5 })
         .addTo(manganjiRouteOverlay)
         .bindPopup("万願寺渡ルート (古街道)");
+      L.polyline(notajiriOldRoute, { color: "lightcoral", weight: 5 })
+        .addTo(notajiriOldRouteOverlay)
+        .bindPopup("野田尻古道ルート");
       L.polyline(koshuNirasakiAltRoute, { color: "lightcoral", weight: 5 })
         .addTo(nirasakiAltRouteOverlay)
         .bindPopup("穴山ルート (古街道)");
