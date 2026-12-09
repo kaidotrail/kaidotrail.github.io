@@ -646,6 +646,7 @@ const setGeoJSON = (leaflet, overlay, path, color, dash, popup) => {
   if (dash) {
     style.dashArray = "10, 10";
   }
+  // noinspection JSUnusedGlobalSymbols
   fetch(path)
     .then((response) => {
       if (!response.ok) {
