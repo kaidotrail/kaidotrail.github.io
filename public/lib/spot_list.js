@@ -306,6 +306,12 @@ class SpotList {
       .reduce((acc, v) => acc + v, 0);
     const counter = document.createElement("p");
     counter.innerHTML = `全 ${this.#spots.length} 地点 (写真 ${picCount} 枚)`;
+    if (!selectIcon) {
+      const guideCount = this.#spots.filter((spot) => spot.icon === "guide").length;
+      if (guideCount > 0) {
+        counter.innerHTML += ` <small>※案内地点 ${guideCount} 件を含む</small>`;
+      }
+    }
     spotList.appendChild(counter);
     spotList.appendChild(SpotList.createFooter());
   }
