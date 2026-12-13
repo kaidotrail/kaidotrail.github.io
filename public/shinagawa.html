@@ -6,17 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <title>品川道のルート・足跡 - 旧街道足跡マップ</title>
+    <title>品川道のルート・足跡・見どころ案内 - 旧街道足跡マップ</title>
     <meta
       name="description"
-      content="旧品川道 (品川街道・筏道) のルート解説・実際に歩いたGPSログをGoogleマップや古地図等に重ねて見ることができるページです。"
+      content="旧品川道 (品川街道・筏道) のルート解説・史跡等の見どころ紹介・実際に歩いたGPSログをGoogleマップや古地図等に重ねて見ることができるページです。"
     />
-    <meta property="og:title" content="品川道のルート・足跡 - 旧街道足跡マップ" />
+    <meta property="og:title" content="品川道のルート・足跡・見どころ案内 - 旧街道足跡マップ" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="旧街道足跡マップ" />
     <meta
       property="og:description"
-      content="品川道のルート解説・実際に歩いたGPSログをGoogleマップや古地図等に重ねて見ることができるページです。"
+      content="品川道のルート解説・史跡等の見どころ紹介・実際に歩いたGPSログをGoogleマップや古地図等に重ねて見ることができるページです。"
     />
     <meta property="og:url" content="https://kaidotrail.github.io/shinagawa.html" />
     <meta property="og:image" content="https://kaidotrail.github.io/routes/shinagawa.png" />
@@ -93,7 +93,9 @@
     })(window,document,'script','dataLayer','GTM-MTM7SMZG');</script>
     <link rel="stylesheet" href="lib/app.css?v=1" />
     <link rel="stylesheet" href="lib/map_style.css?v=1" />
+    <link rel="stylesheet" href="lib/spot_list.css?v=1" />
     <script src="lib/map_helper.js?v=1"></script>
+    <script src="lib/spot_list.js?v=1"></script>
     <script src="routes/shinagawa.js?v=2"></script>
     <script src="routes/section_fuchu.js?v=1"></script>
     <script src="routes/spots_senzokuike.js?=v1"></script>
@@ -108,8 +110,10 @@
       <span class="sep">&gt;</span>
       <span id="route-entry">品川道</span>
       <span id="select-entry"></span>
+      <button id="spot-list-open"><i class="fa-solid fa-list"></i></button>
     </h1>
     <div id="map"></div>
+    <div id="spot-list" class="non-map-screen"></div>
     <div id="own-gpx" class="non-map-screen"></div>
     <script>
       const map = createMap(L);
@@ -145,7 +149,8 @@
 
       // Spots
       const spots = [...fuchuToTobitakyuSpots, ...senzokuikeSpots];
-      initSpots(L, map, spotOverlay, spots);
+      const displaySpots = initSpots(L, map, spotOverlay, spots);
+      new SpotList(displaySpots, iconTypes).detectLandingPage(isbot(navigator.userAgent));
 
       // Route
       L.polyline(higashiFuchuRoute, { color: "red", weight: 5 })
