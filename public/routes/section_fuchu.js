@@ -47,6 +47,10 @@ const fuchuToTobitakyuSpots = [
         url: "https://kaidotrail.github.io/img/kagaorange/2026/07-18/IMG_20260718_125408.webp",
         comment: "品川道 案内図",
       },
+      {
+        url: "https://kaidotrail.github.io/img/kagaorange/2026/12-12/IMG_20261212_063753.webp",
+        comment: "<span class='routing'>品川方</span> 右手に進む",
+      },
     ],
   },
   {
@@ -55,8 +59,8 @@ const fuchuToTobitakyuSpots = [
     coordinate: [35.666306, 139.507518],
     icon: "monument",
     description:
-      "交差点の一角に寿司屋の看板と一体になった新しい道標があります。" +
-      "道標は正面に「左 五宿」「右 不ち由宇」(府中)、右側面に「右 以奈記」(稲城) と彫られているように見えます。" +
+      "交差点の一角に寿司屋の看板と一体になった新しい道標がありましたが、2026年の末に撤去されました。" +
+      "道標は正面に「左 五宿」「右 不ち由宇」(府中)、右側面に「右 以奈記」(稲城) と彫られていました。" +
       "対面には古そうな石造物がありますが、判読不能です。",
     pictures: [
       {
