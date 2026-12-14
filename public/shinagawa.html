@@ -148,7 +148,85 @@
       initQueryParamUpdater(map, () => map.fitBounds(stationLayer.getBounds()));
 
       // Spots
-      const spots = [...fuchuToTobitakyuSpots, ...senzokuikeSpots];
+      const spots = [
+        {
+          name: "旧道分岐",
+          coordinate: [35.669381, 139.49518],
+          icon: "guide",
+          description: "甲州街道と品川道の分岐点です。品川街道と書かれた案内標識があります。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2026/12-12/IMG_20261212_061821.webp",
+              comment: "<span class='routing'>品川方</span> 右手に進む",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2026/12-12/IMG_20261212_061857.webp",
+              comment: "東府中駅・品川街道標識",
+            },
+          ],
+        },
+        ...fuchuToTobitakyuSpots,
+        {
+          name: "旧道分岐",
+          coordinate: [35.662496, 139.5204127],
+          icon: "guide",
+          description:
+            "江戸初期の甲州街道の道筋と品川道の分岐点です。<br/>" +
+            "<span class='routing'>品川方</span> 右折に続いて左折し「旧品川みち」の標識のある道へ進みます。" +
+            "<br/>" +
+            "<span class='routing'>府中方</span> 右折に続いて左折し「品川街道」の標識のある道へ進みます。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2026/12-12/IMG_20261212_065403.webp",
+              comment: "旧品川みち標識",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2026/12-12/IMG_20261212_065316.webp",
+              comment: "品川街道標識",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2026/12-12/IMG_20261212_065300.webp",
+              comment: "<span class='routing'>品川方</span> 右手に進む",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2026/12-12/IMG_20261212_065347.webp",
+              comment: "<span class='routing'>品川方</span> 左手に進む",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2026/12-12/IMG_20261212_065414.webp",
+              comment: "<span class='routing'>府中方</span> 右手に進む",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2026/12-12/IMG_20261212_065332.webp",
+              comment: "<span class='routing'>府中方</span> 左手に進む",
+            },
+          ],
+        },
+        {
+          name: "飛田給駅前",
+          coordinate: [35.6603909, 139.5228106],
+          icon: "guide",
+          description:
+            "道筋が飛田給駅で分断されています。<br/>" +
+            "<span class='routing'>品川方</span> 踏切を渡り、左折して細い道に入ります。<br/>" +
+            "<span class='routing'>府中方</span> 踏切を渡り、左折して細い道に入ります。",
+          pictures: [
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2026/12-12/IMG_20261212_065755.webp",
+              comment: "飛田給駅",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2026/12-12/IMG_20261212_070356.webp",
+              comment: "<span class='routing'>品川方</span> 細い道に入る",
+            },
+            {
+              url: "https://kaidotrail.github.io/img/kagaorange/2026/12-12/IMG_20261212_065748.webp",
+              comment: "<span class='routing'>府中方</span> 左手の道に入る",
+            },
+          ],
+        },
+        ...senzokuikeSpots,
+      ];
       const displaySpots = initSpots(L, map, spotOverlay, spots);
       new SpotList(displaySpots, iconTypes).detectLandingPage(isbot(navigator.userAgent));
 
