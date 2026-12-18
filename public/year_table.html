@@ -63,7 +63,9 @@
     <style>
       #input-field {
         display: flex;
+        flex-wrap: wrap;
         gap: 15px;
+        row-gap: 5px;
         align-items: center;
       }
       .century {
@@ -143,10 +145,47 @@
           <input id="eto" type="checkbox" checked />
           <label for="eto">干支を表示</label>
         </div>
+        <div>
+          <input id="before6c" type="checkbox" />
+          <label for="before6c">6世紀以前を表示</label>
+        </div>
       </fieldset>
       <p id="tables"></p>
       <script>
         const eras = [
+          [-660, -582, "神武天皇", "じんむ"],
+          [-581, -549, "綏靖天皇", "すいぜい"],
+          [-548, -511, "安寧天皇", "あんねい"],
+          [-510, -476, "懿徳天皇", "いとく"],
+          [-475, -393, "孝昭天皇", "こうしょう"],
+          [-392, -291, "孝安天皇", "こうあん"],
+          [-290, -215, "孝霊天皇", "こうれい"],
+          [-214, -158, "孝元天皇", "こうげん"],
+          [-157, -98, "開化天皇", "かいか"],
+          [-97, -30, "崇神天皇", "すじん"],
+          [-29, 70, "垂仁天皇", "すいにん"],
+          [71, 130, "景行天皇", "けいこう"],
+          [131, 191, "成務天皇", "せいむ"],
+          [192, 200, "仲哀天皇", "ちゅうあい"],
+          [201, 269, "神功皇后摂政", "じんぐう"],
+          [270, 312, "応神天皇", "おうじん"],
+          [313, 399, "仁徳天皇", "にんとく"],
+          [400, 405, "履中天皇", "りちゅう"],
+          [406, 411, "反正天皇", "ばんぜい"],
+          [412, 453, "允恭天皇", "いんぎょう"],
+          [454, 456, "安康天皇", "あんこう"],
+          [457, 479, "雄略天皇", "ゆうりゃく"],
+          [480, 484, "清寧天皇", "せいねい"],
+          [485, 487, "顕宗天皇", "けんぞう"],
+          [488, 498, "仁賢天皇", "にんけん"],
+          [499, 506, "武烈天皇", "ぶれつ"],
+          [507, 533, "継体天皇", "けいたい"],
+          [534, 535, "安閑天皇", "あんかん"],
+          [536, 539, "宣化天皇", "せんか"],
+          [540, 571, "欽明天皇", "きんめい"],
+          [572, 585, "敏達天皇", "びだつ"],
+          [586, 587, "用明天皇", "ようめい"],
+          [588, 592, "崇峻天皇", "すしゅん"],
           [593, 628, "推古天皇", "すいこ"],
           [629, 641, "舒明天皇", "じょめい"],
           [642, 645, "皇極天皇", "こうぎょく"],
@@ -454,16 +493,20 @@
         };
 
         const formatYearNumber = (n, kanjiNumerals) => {
-          if (!kanjiNumerals || !Number.isInteger(n) || n < 0 || n > 99) {
+          if (!kanjiNumerals || !Number.isInteger(n) || n < 0 || n > 999) {
             return n;
           }
           const kanjiDigits = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
           if (n === 0) {
             return kanjiDigits[0];
           }
-          const tens = Math.floor(n / 10);
+          const hundreds = Math.floor(n / 100);
+          const tens = Math.floor((n % 100) / 10);
           const ones = n % 10;
           let result = "";
+          if (hundreds > 0) {
+            result += (hundreds === 1 ? "" : kanjiDigits[hundreds]) + "百";
+          }
           if (tens > 0) {
             result += (tens === 1 ? "" : kanjiDigits[tens]) + "十";
           }
@@ -477,16 +520,21 @@
           eras
             .filter(([begin, end]) => begin <= year && year <= end)
             .map(([begin, , name, kana, prefix]) => {
-              const n = year - begin + 1;
+              let n = year - begin + 1;
+              if (begin < 0 && year > 0) {
+                n--;
+              }
               const wareki = `${name}${n === 1 ? "元" : formatYearNumber(n, kanjiNumerals)}年`;
               return (
-                (name.endsWith("天皇") ? `<span style="color: gray">` : "") +
+                (name.endsWith("天皇") || name.endsWith("摂政")
+                  ? `<span style="color: gray">`
+                  : "") +
                 (prefix ? `<span class="prefix">[${prefix}] </span>` : "") +
                 (kanaEnabled
                   ? `<ruby>${wareki}<rt>${kana.replace("※", "<span class='note'>※</span>")}` +
                     `</rt></ruby>`
                   : wareki) +
-                (name.endsWith("天皇") ? `</span>` : "")
+                (name.endsWith("天皇") || name.endsWith("摂政") ? `</span>` : "")
               );
             });
 
@@ -495,13 +543,15 @@
           for (let year = begin; year <= end; year++) {
             rows.push(
               `<tr>` +
-                `<td>${year}</td><td>${getWareki(year, kanaEnabled, kanjiNumerals).join("<br/>")}</td>` +
+                `<td>${year > 0 ? year : "BC" + -year}</td>` +
+                `<td>${getWareki(year, kanaEnabled, kanjiNumerals).join("<br/>")}</td>` +
                 (etoEnabled ? `<td>${getEto(year)}</td>` : "") +
                 `</tr>`,
             );
           }
+          const c = begin > 0 ? Math.trunc(begin / 100) + 1 : "紀元前" + Math.trunc(-begin / 100);
           return (
-            `<table class="century"><caption>${Math.trunc(begin / 100) + 1}世紀</caption><thead><tr>` +
+            `<table class="century"><caption>${c}世紀</caption><thead><tr>` +
             `<th>西暦</th><th>和暦</th>` +
             (etoEnabled ? `<th>干支</th>` : "") +
             `</tr></thead><tbody>${rows.join("\n")}</tbody></table>`
@@ -509,6 +559,19 @@
         };
 
         const periods = [
+          [-660, -601],
+          [-600, -501],
+          [-500, -401],
+          [-400, -301],
+          [-300, -201],
+          [-200, -101],
+          [-100, -1],
+          [1, 100],
+          [101, 200],
+          [201, 300],
+          [301, 400],
+          [401, 500],
+          [501, 600],
           [601, 700],
           [701, 800],
           [801, 900],
@@ -529,11 +592,13 @@
         const tables = document.getElementById("tables");
         const etoCheckbox = document.getElementById("eto");
         const kanaCheckbox = document.getElementById("kana");
+        const before6cCheckbox = document.getElementById("before6c");
         const numerals = document.getElementsByName("numerals");
         const showTable = () => {
           numerals.forEach((e) => {
             if (e.checked) {
               tables.innerHTML = periods
+                .filter((p) => (before6cCheckbox.checked ? true : p[0] > 600))
                 .map(([begin, end]) =>
                   generateTable(
                     begin,
@@ -550,6 +615,7 @@
         showTable();
         etoCheckbox.addEventListener("change", () => showTable());
         kanaCheckbox.addEventListener("change", () => showTable());
+        before6cCheckbox.addEventListener("change", () => showTable());
         numerals.forEach((e) => e.addEventListener("change", () => showTable()));
 
         const searchQuery = document.getElementById("search-query");
