@@ -18,6 +18,7 @@ https://kaidotrail.github.io/ise.html
 https://kaidotrail.github.io/onari.html
 https://kaidotrail.github.io/shinagawa.html
 https://kaidotrail.github.io/calc_ri.html
+https://kaidotrail.github.io/year_table.html
 https://kaidotrail.github.io/location_picker.html
 https://kaidotrail.github.io/changelog.html
 https://kaidotrail.github.io/terms.html
