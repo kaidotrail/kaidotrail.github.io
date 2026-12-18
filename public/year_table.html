@@ -62,8 +62,9 @@
     <link rel="stylesheet" href="lib/map_style.css?v=1" />
     <style>
       #input-field {
-        border: 0;
-        padding: 0;
+        display: flex;
+        gap: 15px;
+        align-items: center;
       }
       .century {
         display: inline;
@@ -91,6 +92,11 @@
         color: gray;
         font-size: 0.8em;
       }
+      .search-hit {
+        background: yellow;
+        padding: 2px;
+        border: 2px solid red;
+      }
     </style>
   </head>
   <body>
@@ -114,14 +120,23 @@
         >を参照ください。
       </p>
       <fieldset id="input-field">
-        <input id="kana" type="checkbox" checked />
-        <label for="kana">読み仮名を表示</label>
-        <wbr />
-        <input id="eto" type="checkbox" checked />
-        <label for="eto">干支を表示</label>
-        <wbr />
-        <label><input type="radio" name="numerals" value="arabic" checked />アラビア数字</label>
-        <label><input type="radio" name="numerals" value="kanji" />漢数字</label>
+        <form>
+          <label for="search-query">🔍️</label>
+          <input type="text" id="search-query" required placeholder="ページ内検索..." />
+          <button id="search-submit">検索</button>
+        </form>
+        <div>
+          <label><input type="radio" name="numerals" value="arabic" checked />アラビア数字</label>
+          <label><input type="radio" name="numerals" value="kanji" />漢数字</label>
+        </div>
+        <div>
+          <input id="kana" type="checkbox" checked />
+          <label for="kana">読み仮名を表示</label>
+        </div>
+        <div>
+          <input id="eto" type="checkbox" checked />
+          <label for="eto">干支を表示</label>
+        </div>
       </fieldset>
       <p id="tables"></p>
       <script>
@@ -519,6 +534,32 @@
         etoCheckbox.addEventListener("change", () => showTable());
         kanaCheckbox.addEventListener("change", () => showTable());
         numerals.forEach((e) => e.addEventListener("change", () => showTable()));
+
+        const searchQuery = document.getElementById("search-query");
+        const pageSearch = () => {
+          if (!searchQuery.value) {
+            return;
+          }
+          document.querySelectorAll(".search-hit").forEach((e) => e.classList.remove("search-hit"));
+          let found = false;
+          document.querySelectorAll("td").forEach((e) => {
+            const index = e.textContent.indexOf(searchQuery.value);
+            if (index >= 0 && !found) {
+              found = true;
+              e.scrollIntoView({ behavior: "instant", block: "center" });
+            }
+            if (!e.querySelector(".search-hit")) {
+              e.innerHTML = e.innerHTML.replace(
+                new RegExp(`(${searchQuery.value})`, "gi"),
+                `<span class="search-hit">$1</span>`,
+              );
+            }
+          });
+        };
+        document.getElementById("search-submit").addEventListener("click", (e) => {
+          pageSearch();
+          e.preventDefault();
+        });
       </script>
       <footer>
         <p><a href="./">旧街道足跡マップ</a></p>
