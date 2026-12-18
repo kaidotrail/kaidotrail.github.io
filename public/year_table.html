@@ -385,11 +385,42 @@
           [2019, 2026, "令和", "れいわ"],
         ];
 
+        const stems = [
+          ["甲", "きのえ", "green"], // こう
+          ["乙", "きのと", "green"], // おつ
+          ["丙", "ひのえ", "red"], // へい
+          ["丁", "ひのと", "red"], // てい
+          ["戊", "つちのえ", "olive"], // ぼ
+          ["己", "つちのと", "olive"], // き
+          ["庚", "かのえ", "gray"], // こう
+          ["辛", "かのと", "gray"], // しん
+          ["壬", "みずのえ", "purple"], // じん
+          ["癸", "みずのと", "purple"], // き
+        ];
+
+        const branches = [
+          ["子", "ね", "purple"],
+          ["丑", "うし", "olive"],
+          ["寅", "とら", "green"],
+          ["卯", "う", "green"],
+          ["辰", "たつ", "olive"],
+          ["巳", "み", "red"],
+          ["午", "うま", "red"],
+          ["未", "ひつじ", "olive"],
+          ["申", "しん", "gray"], // さる
+          ["酉", "とり", "gray"],
+          ["戌", "いぬ", "olive"],
+          ["亥", "とい", "purple"], // い
+        ];
+
         const getEto = (year) => {
-          const stems = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
-          const branches = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
           const index = (((year - 1984) % 60) + 60) % 60;
-          return stems[index % 10] + branches[index % 12];
+          return (
+            `<span title="${stems[index % 10][1] + branches[index % 12][1]}">` +
+            `<span style="color: ${stems[index % 10][2]}">${stems[index % 10][0]}</span>` +
+            `<span style="color: ${branches[index % 12][2]}">${branches[index % 12][0]}</span>` +
+            `</span>`
+          );
         };
 
         const formatYearNumber = (n, kanjiNumerals) => {
