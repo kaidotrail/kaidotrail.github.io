@@ -61,7 +61,7 @@
     <link rel="stylesheet" href="lib/app.css?v=1" />
     <link rel="stylesheet" href="lib/map_style.css?v=1" />
     <style>
-      fieldset {
+      #input-field {
         border: 0;
         padding: 0;
       }
@@ -113,11 +113,15 @@
           >元号一覧 (日本) - Wikipedia</a
         >を参照ください。
       </p>
-      <fieldset>
+      <fieldset id="input-field">
         <input id="kana" type="checkbox" checked />
         <label for="kana">読み仮名を表示</label>
+        <wbr />
         <input id="eto" type="checkbox" checked />
         <label for="eto">干支を表示</label>
+        <wbr />
+        <label><input type="radio" name="numerals" value="arabic" checked />アラビア数字</label>
+        <label><input type="radio" name="numerals" value="kanji" />漢数字</label>
       </fieldset>
       <p id="tables"></p>
       <script>
@@ -388,12 +392,32 @@
           return stems[index % 10] + branches[index % 12];
         };
 
-        const getWareki = (year, kanaEnabled) =>
+        const formatYearNumber = (n, kanjiNumerals) => {
+          if (!kanjiNumerals || !Number.isInteger(n) || n < 0 || n > 99) {
+            return n;
+          }
+          const kanjiDigits = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+          if (n === 0) {
+            return kanjiDigits[0];
+          }
+          const tens = Math.floor(n / 10);
+          const ones = n % 10;
+          let result = "";
+          if (tens > 0) {
+            result += (tens === 1 ? "" : kanjiDigits[tens]) + "十";
+          }
+          if (ones > 0) {
+            result += kanjiDigits[ones];
+          }
+          return result;
+        };
+
+        const getWareki = (year, kanaEnabled, kanjiNumerals) =>
           eras
             .filter(([begin, end]) => begin <= year && year <= end)
             .map(([begin, , name, kana, prefix]) => {
               const n = year - begin + 1;
-              const wareki = `${name}${n === 1 ? "元" : n}年`;
+              const wareki = `${name}${n === 1 ? "元" : formatYearNumber(n, kanjiNumerals)}年`;
               return (
                 (prefix ? `<span class="prefix">[${prefix}] </span>` : "") +
                 (kanaEnabled
@@ -403,12 +427,12 @@
               );
             });
 
-        const generateTable = (begin, end, kanaEnabled, etoEnabled) => {
+        const generateTable = (begin, end, kanaEnabled, etoEnabled, kanjiNumerals) => {
           const rows = [];
           for (let year = begin; year <= end; year++) {
             rows.push(
               `<tr>` +
-                `<td>${year}</td><td>${getWareki(year, kanaEnabled).join("<br/>")}</td>` +
+                `<td>${year}</td><td>${getWareki(year, kanaEnabled, kanjiNumerals).join("<br/>")}</td>` +
                 (etoEnabled ? `<td>${getEto(year)}</td>` : "") +
                 `</tr>`,
             );
@@ -442,14 +466,28 @@
         const tables = document.getElementById("tables");
         const etoCheckbox = document.getElementById("eto");
         const kanaCheckbox = document.getElementById("kana");
+        const numerals = document.getElementsByName("numerals");
         const showTable = () => {
-          tables.innerHTML = periods
-            .map((p) => generateTable(p[0], p[1], kanaCheckbox.checked, etoCheckbox.checked))
-            .join("\n\n");
+          numerals.forEach((e) => {
+            if (e.checked) {
+              tables.innerHTML = periods
+                .map(([begin, end]) =>
+                  generateTable(
+                    begin,
+                    end,
+                    kanaCheckbox.checked,
+                    etoCheckbox.checked,
+                    e.value === "kanji",
+                  ),
+                )
+                .join("\n\n");
+            }
+          });
         };
         showTable();
         etoCheckbox.addEventListener("change", () => showTable());
         kanaCheckbox.addEventListener("change", () => showTable());
+        numerals.forEach((e) => e.addEventListener("change", () => showTable()));
       </script>
       <footer>
         <p><a href="./">旧街道足跡マップ</a></p>
