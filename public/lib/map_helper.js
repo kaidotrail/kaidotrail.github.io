@@ -410,16 +410,16 @@ const iconTypes = new Map([
  * スポット情報をもとにポップアップの内容を構築します。
  * @param {{
  *   name: string,
- *   kana: string,
+ *   kana?: string,
  *   coordinate: [number, number],
- *   icon: string,
- *   description: string,
- *   url: string,
- *   x: string,
- *   instagram: string,
- *   googleMapsQuery: string,
- *   googleMapsQueryPlaceId: string,
- *   pictures: {url: string, comment: string}[]
+ *   icon?: string,
+ *   description?: string,
+ *   url?: string,
+ *   x?: string,
+ *   instagram?: string,
+ *   googleMapsQuery?: string,
+ *   googleMapsQueryPlaceId?: string,
+ *   pictures?: {url: string, comment: string}[]
  * }} spot スポット情報
  * @returns {string} div 要素文字列
  */
@@ -524,16 +524,16 @@ const buildPopupContent = (spot) => {
  * @param {*} layer レイヤー
  * @param {{
  *   name: string,
- *   kana: string,
+ *   kana?: string,
  *   coordinate: [number, number],
- *   icon: string,
- *   description: string,
- *   url: string,
- *   x: string,
- *   instagram: string,
- *   googleMapsQuery: string,
- *   googleMapsQueryPlaceId: string,
- *   pictures: {url: string, comment: string}[]
+ *   icon?: string,
+ *   description?: string,
+ *   url?: string,
+ *   x?: string,
+ *   instagram?: string,
+ *   googleMapsQuery?: string,
+ *   googleMapsQueryPlaceId?: string,
+ *   pictures?: {url: string, comment: string}[]
  * }[]} spots スポット一覧
  */
 const setMarkers = (leaflet, overlay, layer, spots) => {
